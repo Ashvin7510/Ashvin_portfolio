@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<!-- Required meta tags -->
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<link rel="icon" href="img/favicon.png" type="image/png">
+	<title>Ashvin Kunnirikkal - Data Analyst Portfolio</title>
+	<!-- Libraries -->
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+	<link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+	<!-- Google Fonts -->
+	<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+	<!-- ====================================================== -->
+	<!-- CUSTOM CSS FOR "CRIMSON & CHARCOAL" THEME -->
+	<!-- ====================================================== -->
+	<style>
+		:root {
+			--primary-color: #dc143c;      /* Crimson Red Accent */
+			--primary-hover-color: #b01030;
+			--dark-bg: #1a1a1a;           /* Deep Charcoal Background */
+			--light-bg: #262626;          /* Lighter Charcoal for Cards */
+			--text-color: #f1f1f1;          /* Clean Off-White Text */
+			--text-muted-color: #a3a3a3;    /* Light Gray */
+			--border-color: #333333;
+			--card-shadow: 0 8px 25px rgba(0,0,0,0.3);
+		}
+		body {
+			background-color: var(--dark-bg);
+			color: var(--text-color);
+			font-family: 'Poppins', sans-serif;
+			scroll-behavior: smooth;
+		}
+		h1, h2, h3, h4, h5, h6 {
+			color: var(--text-color);
+			font-weight: 600;
+		}
+		p {
+			color: var(--text-muted-color);
+			line-height: 1.8;
+		}
+		.section_gap {
+			padding: 120px 0;
+		}
+		/* Global Title Style */
+		.main_title {
+			text-align: center;
+			margin-bottom: 75px;
+		}
+		.main_title h2 {
+			font-size: 40px;
+			font-weight: 700;
+			margin-bottom: 20px;
+			padding-bottom: 20px;
+			position: relative;
+			display: inline-block;
+		}
+		.main_title h2::after {
+			content: '';
+			position: absolute;
+			bottom: 0;
+			left: 50%;
+			transform: translateX(-50%);
+			width: 80px;
+			height: 4px;
+			background: var(--primary-color);
+			border-radius: 2px;
+		}
+		.main_title p {
+			font-size: 16px;
+			max-width: 600px;
+			margin: 0 auto;
+		}
+
+		/* Header */
+		.header_area {
+			background: rgba(40, 40, 40, 0.7);
+			backdrop-filter: blur(20px);
+			-webkit-backdrop-filter: blur(20px);
+			border-bottom: 1px solid var(--border-color);
+		}
+		.navbar-brand {
+			color: var(--text-color) !important;
+			font-weight: 700;
+			font-size: 24px;
+		}
+		.nav-link {
+			color: var(--text-color) !important;
+			transition: color 0.3s ease;
+			font-weight: 500;
+			margin: 0 5px;
+		}
+		.nav-item.active .nav-link, .nav-link:hover {
+			color: var(--primary-color) !important;
+			font-weight: 700;
+		}
+		
+		/* Home Banner */
+		.home_banner_area {
+			min-height: 100vh;
+			display: flex;
+			align-items: center;
+		}
+		.banner_content h3 { font-size: 28px; font-weight: 500; color: var(--primary-color); }
+		.banner_content h1 {
+			font-size: 64px;
+			font-weight: 700;
+			margin: 10px 0 20px;
+			background: linear-gradient(90deg, var(--primary-color), #ff5e62, var(--primary-color));
+			background-size: 200% auto;
+			-webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+			animation: text-gradient-animation 5s ease-in-out infinite;
+		}
+		@keyframes text-gradient-animation {
+			0% { background-position: 0% 50%; }
+			50% { background-position: 100% 50%; }
+			100% { background-position: 0% 50%; }
+		}
+		.banner_content h4 { font-size: 32px; font-weight: 500; margin-bottom: 40px; }
+		.primary_btn {
+			background: var(--primary-color);
+			color: #fff !important;
+			padding: 15px 35px;
+			border-radius: 50px;
+			font-weight: 600;
+			transition: all 0.3s ease;
+			box-shadow: 0 5px 20px rgba(220, 20, 60, 0.3);
+			border: none;
+			cursor: pointer;
+		}
+		.primary_btn:hover {
+			background: var(--primary-hover-color);
+			box-shadow: 0 8px 25px rgba(220, 20, 60, 0.5);
+			transform: translateY(-4px) scale(1.02);
+		}
+		.home_right_img img {
+			border-radius: 20px;
+			animation: float 5s ease-in-out infinite;
+		}
+		@keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); } }
+
+		/* About Me Section */
+		#about .about_img img {
+			border-radius: 20px;
+			box-shadow: var(--card-shadow);
+		}
+		.about_content .about_title {
+			font-size: 40px;
+			font-weight: 700;
+			margin-bottom: 30px;
+			padding-bottom: 20px;
+			position: relative;
+		}
+		.about_content .about_title::after {
+			content: '';
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			width: 80px;
+			height: 4px;
+			background: var(--primary-color);
+			border-radius: 2px;
+		}
+
+		/* Card Styles */
+		.feature_item, .portfolio_box, .resume-item {
+			background: var(--light-bg);
+			border-radius: 10px;
+			border: 1px solid var(--border-color);
+			transition: all 0.4s ease;
+			box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+		}
+		.feature_item:hover, .portfolio_box:hover, .resume-item:hover {
+			transform: translateY(-10px); 
+			border-color: var(--primary-color);
+			box-shadow: 0 0 25px rgba(220, 20, 60, 0.4); /* Glow Effect */
+		}
+		.feature_item {
+			padding: 40px 30px; height: 100%; text-align: center;
+		}
+		.feature_item .fas { color: var(--primary-color); margin-bottom: 20px; }
+
+		/* Skill Tags - FIXED */
+		.skills-list {
+			/* margin-top: auto; <-- This was the line pushing content down. It has been removed. */
+			padding-top: 20px;
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 10px;
+		}
+		.skill-tag {
+			background-color: var(--dark-bg);
+			color: var(--text-color);
+			padding: 6px 15px;
+			border-radius: 20px;
+			font-size: 14px;
+			font-weight: 500;
+		}
+
+		/* Portfolio Section */
+		.portfolio_box {
+			overflow: hidden;
+			margin-bottom: 30px;
+			height: 100%;
+			display: flex;
+			flex-direction: column;
+		}
+		.single_portfolio { position: relative; overflow: hidden; }
+		.single_portfolio img { transition: transform 0.4s ease; }
+		.portfolio_box:hover .single_portfolio img { transform: scale(1.1); }
+		.single_portfolio .overlay {
+			position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+			background: linear-gradient(to top, rgba(220, 20, 60, 0.9), transparent);
+			opacity: 0; transition: opacity 0.4s ease;
+		}
+		.portfolio_box:hover .overlay { opacity: 1; }
+		.icon {
+			position: absolute; bottom: 20px; right: 20px; color: #fff; font-size: 30px;
+			opacity: 0; transform: translateY(20px); transition: all 0.4s ease;
+		}
+		.portfolio_box:hover .icon { opacity: 1; transform: translateY(0); }
+		.short_info { padding: 30px; flex-grow: 1; display: flex; flex-direction: column; }
+		.short_info h4 a { color: var(--text-color); text-decoration: none; }
+		.short_info .project-description { font-size: 15px; margin-top: 15px; flex-grow: 1; }
+		
+		/* Resume Section */
+		.resume-timeline { position: relative; padding-left: 40px; border-left: 3px solid var(--border-color); }
+		.resume-item {
+			padding: 30px; margin-bottom: 30px;
+			position: relative;
+		}
+		.resume-item:before {
+			content: ''; position: absolute; left: -53px; top: 24px; width: 24px; height: 24px;
+			border-radius: 50%; background: var(--dark-bg); border: 5px solid var(--primary-color);
+		}
+		.resume-item h5 { color: var(--primary-color); font-weight: 700; }
+
+		/* Contact Form Styles */
+		#contact { background: var(--dark-bg); }
+		.form-control {
+			background-color: var(--light-bg);
+			border: 1px solid var(--border-color);
+			color: var(--text-color);
+			border-radius: 8px;
+			padding: 15px;
+			height: auto;
+		}
+		.form-control:focus {
+			background-color: var(--light-bg);
+			color: var(--text-color);
+			border-color: var(--primary-color);
+			box-shadow: 0 0 10px rgba(220, 20, 60, 0.3);
+		}
+		::placeholder {
+			color: var(--text-muted-color) !important;
+		}
+		#form-status {
+			margin-top: 20px;
+			font-weight: 500;
+		}
+
+		/* Footer */
+		.footer_area { background: var(--light-bg); padding: 60px 0; text-align: center; border-top: 1px solid var(--border-color); }
+		.footer_social a {
+			display: inline-block; font-size: 24px; color: var(--text-muted-color);
+			margin: 0 15px; transition: all 0.3s ease;
+		}
+		.footer_social a:hover { color: var(--primary-color); transform: translateY(-5px); }
+		.footer_bottom p { margin-top: 30px; margin-bottom: 0; color: var(--text-muted-color); }
+	</style>
+</head>
+
+<body data-spy="scroll" data-target=".navbar" data-offset="80">
+
+	<!--================ Start Header Area =================-->
+	<header class="header_area fixed-top">
+		<nav class="navbar navbar-expand-lg">
+			<div class="container">
+				<a class="navbar-brand" href="#home">Ashvin Kunnirikkal</a>
+				<button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent">
+					<span class="fa fa-bars" style="color:var(--text-color);"></span>
+				</button>
+				<div class="collapse navbar-collapse" id="navbarSupportedContent">
+					<ul class="nav navbar-nav menu_nav ml-auto">
+						<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+						<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+						<li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+						<li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
+						<li class="nav-item"><a class="nav-link" href="#resume">Resume</a></li>
+						<li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+					</ul>
+				</div>
+			</div>
+		</nav>
+	</header>
+	<!--================ End Header Area =================-->
+
+	<!--================ Start Home Banner Area =================-->
+	<section class="home_banner_area" id="home">
+		<div class="container">
+			<div class="row align-items-center justify-content-between">
+				<div class="col-lg-7">
+					<div class="banner_content" data-aos="fade-right">
+						<h3 class="text-uppercase">Hello !</h3>
+						<h1 class="text-uppercase">I am Ashvin Kunnirikkal</h1>
+						<h4 class="text-uppercase">Data Analyst</h4>
+						<div class="d-flex align-items-center">
+							<a class="primary_btn" href="#contact"><span>Hire Me</span></a>
+							<a class="primary_btn ml-3" href="your-cv-file.pdf" target="_blank"><span>Get CV</span></a>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-5 d-none d-lg-block" data-aos="fade-left" data-aos-delay="200">
+					<div class="home_right_img">
+						<img class="img-fluid" src="img/banner/home-right.png" alt="Ashvin Kunnirikkal">
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!--================ End Home Banner Area =================-->
+
+	<!--================ Start About Us Area =================-->
+	<section class="about_area section_gap" id="about">
+		<div class="container">
+			<div class="row justify-content-between align-items-center">
+				<div class="col-lg-5" data-aos="fade-right">     
+					<div class="about_img">
+						<img class="img-fluid rounded" src="img/about-us.png" alt="About me image">
+					</div>
+				</div>
+				<div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+					<div class="about_content">
+						<h2 class="about_title">Let’s Introduce Myself</h2>
+						<p>
+							Detail-oriented Data Analyst with strong proficiency in Python, SQL, Excel, and Power BI. Skilled in data cleaning, data wrangling, and visualizing complex datasets.
+						</p>
+						<p>
+							Currently enhancing my skills as an AI/ML Intern, I am adept at using tools like Pandas, NumPy, and Scikit-learn to extract meaningful insights. Committed to delivering accurate, clear, and actionable results to support business decisions.
+						</p>
+						<a class="primary_btn mt-4" href="your-cv-file.pdf" target="_blank"><span>Download CV</span></a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!--================ End About Us Area =================-->
+
+	<!--================ Start Skills Area =================-->
+	<section class="features_area section_gap" id="skills">
+		<div class="container">
+			<div class="main_title" data-aos="fade-up">
+				<h2>Core Skills</h2>
+				<p>I have expertise in a variety of languages, libraries, and tools to analyze data and deliver insights.</p>
+			</div>
+			<div class="row">
+				<div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+					<div class="feature_item">
+						<i class="fas fa-code fa-2x"></i>
+						<h4>Languages</h4>
+						<div class="skills-list">
+							<span class="skill-tag">Python</span>
+							<span class="skill-tag">SQL</span>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+					<div class="feature_item">
+						<i class="fas fa-cogs fa-2x"></i>
+						<h4>Libraries</h4>
+						<div class="skills-list">
+							<span class="skill-tag">Pandas</span>
+							<span class="skill-tag">NumPy</span>
+							<span class="skill-tag">Scikit-learn</span>
+							<span class="skill-tag">TensorFlow</span>
+							<span class="skill-tag">Keras</span>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+					<div class="feature_item">
+						<i class="fas fa-tools fa-2x"></i>
+						<h4>Tools</h4>
+						<div class="skills-list">
+							<span class="skill-tag">Power BI</span>
+							<span class="skill-tag">Excel</span>
+							<span class="skill-tag">PostgreSQL</span>
+							<span class="skill-tag">MySQL</span>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-3 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+					<div class="feature_item">
+						<i class="fas fa-chart-bar fa-2x"></i>
+						<h4>Expertise</h4>
+						<div class="skills-list">
+							<span class="skill-tag">Data Cleaning</span>
+							<span class="skill-tag">Data Modeling</span>
+							<span class="skill-tag">Dashboards</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!--================ End Skills Area =================-->
+
+	<!--================Start Portfolio Area =================-->
+	<section class="portfolio_area section_gap" id="portfolio">
+		<div class="container">
+			<div class="main_title" data-aos="fade-up">
+				<h2>Featured Projects</h2>
+				<p>Here are a few examples of my work. Check out my GitHub for more.</p>
+			</div>
+			<div class="row">
+				<div class="col-lg-6 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="100">
+					<div class="portfolio_box">
+						<div class="single_portfolio">
+							<img class="img-fluid w-100" src="img/Snack-Vending-Machine. (1).jpg" alt="Vending Machine Project">
+							<div class="overlay"></div>
+							<a href="https://github.com/Ashvin7510/" target="_blank" class="icon"><i class="fas fa-link"></i></a>
+						</div>
+						<div class="short_info">
+							<h4><a href="https://github.com/Ashvin7510/" target="_blank">Vending Machine Simulation</a></h4>
+							<p class="project-description">A command-line application built in Python that simulates the logic and user interactions of a real-world snack vending machine.</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-6 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="200">
+					<div class="portfolio_box">
+						<div class="single_portfolio">
+							<img class="img-fluid w-100" src="img/T20.jpg" alt="Cricket Score Prediction Project">
+							<div class="overlay"></div>
+							<a href="https://github.com/Ashvin7510/" target="_blank" class="icon"><i class="fas fa-link"></i></a>
+						</div>
+						<div class="short_info">
+							<h4><a href="https://github.com/Ashvin7510/" target="_blank">T20 Cricket Score Prediction</a></h4>
+							<p class="project-description">Developed a machine learning model to predict T20 cricket scores using historical data. Implemented with Scikit-learn and Pandas.</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-6 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="300">
+					<div class="portfolio_box">
+						<div class="single_portfolio">
+							<img class="img-fluid w-100" src="img/Drowness (1).jpg" alt="Drowsiness Detection Project">
+							<div class="overlay"></div>
+							<a href="https://github.com/Ashvin7510/" target="_blank" class="icon"><i class="fas fa-link"></i></a>
+						</div>
+						<div class="short_info">
+							<h4><a href="https://github.com/Ashvin7510/" target="_blank">Drowsiness Detection</a></h4>
+							<p class="project-description">A real-time drowsiness detection system using computer vision (OpenCV) and a deep learning model to monitor a driver's eyes.</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-6 col-md-6 mb-4" data-aos="fade-up" data-aos-delay="400">
+					<div class="portfolio_box">
+						<div class="single_portfolio">
+							<img class="img-fluid w-100" src="img/powerBI.jpg" alt="Power BI Dashboard Project">
+							<div class="overlay"></div>
+							<a href="https://github.com/Ashvin7510/" target="_blank" class="icon"><i class="fas fa-link"></i></a>
+						</div>
+						<div class="short_info">
+							<h4><a href="https://github.com/Ashvin7510/" target="_blank">Power BI Healthcare Dashboard</a></h4>
+							<p class="project-description">Designed and built an interactive dashboard in Power BI to visualize key healthcare metrics, enabling better data-driven decisions.</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!--================End Portfolio Area =================-->
+	
+	<!--================ Start Resume Area =================-->
+	<section class="section_gap" id="resume">
+		<div class="container">
+			<div class="main_title" data-aos="fade-up">
+				<h2>My Journey</h2>
+				<p>My education and professional experience.</p>
+			</div>
+			<!-- START: FINAL, CLEANED-UP RESUME SECTION -->
+			<div class="row">
+				<div class="col-lg-6" data-aos="fade-right">
+					<h3 class="mb-5 text-center">Education</h3>
+					<div class="resume-timeline">
+						<div class="resume-item">
+							<h5>BSc in Computer Science</h5>
+							<p><em>Oct 2021 - Apr 2024</em></p>
+							<p><strong>Morazha Cooperative Arts And Science College</strong></p>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+					<h3 class="mb-5 text-center">Experience</h3>
+					<div class="resume-timeline">
+						<div class="resume-item">
+							<h5>AI/ML Intern</h5>
+							<p><em>July 2024 - Present</em></p>
+							<p><strong>Ziya Academy, Kochi</strong></p>
+						</div>
+						<div class="resume-item">
+							<h5>Data Science & Analytics Internship</h5>
+							<p><em>Jun 2024 - Feb 2025</em></p>
+							<p><strong>Luminar Technolab</strong></p>
+						</div>
+					</div>
+				</div>
+			</div>
+			<!-- END: FINAL, CLEANED-UP RESUME SECTION -->
+		</div>
+	</section>
+	<!--================ End Resume Area =================-->
+
+	<!--================ START: CONTACT FORM SECTION ================-->
+	<section class="contact_area section_gap" id="contact">
+		<div class="container">
+			<div class="main_title" data-aos="fade-up">
+				<h2>Contact Me</h2>
+				<p>Have a question or want to work together? Leave a message.</p>
+			</div>
+			<div class="row">
+				<div class="col-lg-8 offset-lg-2">
+					<!-- To make the form work, create a free account at https://formspree.io/ and replace "YOUR_FORM_ID" with your form's ID -->
+					<form class="contact_form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" id="contactForm">
+						<div class="row">
+							<div class="col-md-6">
+								<div class="form-group">
+									<input type="text" class="form-control" id="name" name="name" placeholder="Enter your name" required>
+								</div>
+								<div class="form-group">
+									<input type="email" class="form-control" id="email" name="email" placeholder="Enter email address" required>
+								</div>
+								<div class="form-group">
+									<input type="text" class="form-control" id="subject" name="subject" placeholder="Enter Subject" required>
+								</div>
+							</div>
+							<div class="col-md-6">
+								<div class="form-group">
+									<textarea class="form-control" name="message" id="message" rows="7" placeholder="Enter Message" required></textarea>
+								</div>
+							</div>
+							<div class="col-md-12 text-center">
+								<button type="submit" value="submit" class="primary_btn"><span>Send Message</span></button>
+								<p id="form-status" class="mt-3"></p>
+							</div>
+						</div>
+					</form>
+				</div>
+			</div>
+		</div>
+	</section>
+	<!--================ END: CONTACT FORM SECTION ================-->
+
+	<!--================Footer Area =================-->
+	<footer class="footer_area">
+		<div class="container">
+			<div class="footer_top" data-aos="fade-up">
+				<div class="footer_social">
+					<a href="https://github.com/Ashvin7510" target="_blank"><i class="fab fa-github"></i></a>
+					<a href="https://www.linkedin.com/in/ashvin-kunnirikkal-07-" target="_blank"><i class="fab fa-linkedin"></i></a>
+				</div>
+			</div>
+			<div class="row footer_bottom justify-content-center">
+				<p class="col-lg-8 col-sm-12 footer-text">
+					Copyright ©<script>document.write(new Date().getFullYear());</script> Ashvin Kunnirikkal. All Rights Reserved.
+				</p>
+			</div>
+		</div>
+	</footer>
+	<!--================End Footer Area =================-->
+
+	<!-- JavaScript Libraries -->
+	<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+	<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+	<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+	<script>
+		// Initialize AOS
+		AOS.init({
+			duration: 1000,
+			once: true,
+		});
+
+		// Bootstrap Scrollspy to activate menu item on scroll
+		$(document).ready(function() {
+			$('body').scrollspy({ target: ".navbar", offset: 80 });
+		});
+
+		// --- JAVASCRIPT FOR FUNCTIONAL CONTACT FORM ---
+		var form = document.getElementById("contactForm");
+    
+		async function handleSubmit(event) {
+			event.preventDefault();
+			var status = document.getElementById("form-status");
+			var data = new FormData(event.target);
+			fetch(event.target.action, {
+				method: form.method,
+				body: data,
+				headers: {
+					'Accept': 'application/json'
+				}
+			}).then(response => {
+				if (response.ok) {
+					status.innerHTML = "Thanks for your submission!";
+					status.style.color = 'var(--primary-color)';
+					form.reset()
+				} else {
+					response.json().then(data => {
+						if (Object.hasOwn(data, 'errors')) {
+							status.innerHTML = data["errors"].map(error => error["message"]).join(", ")
+						} else {
+							status.innerHTML = "Oops! There was a problem submitting your form";
+							status.style.color = 'red';
+						}
+					})
+				}
+			}).catch(error => {
+				status.innerHTML = "Oops! There was a problem submitting your form";
+				status.style.color = 'red';
+			});
+		}
+		form.addEventListener("submit", handleSubmit)
+	</script>
+</body>
+
+</html>
